@@ -1,0 +1,17 @@
+# =========================
+# Composer
+# =========================
+/api/vendor/
+/api/composer.phar
+
+# =========================
+# Environment files
+# =========================
+/api/.env
+/api/.env.*
+!/api/.env.example
+
+# =========================
+# Exported files
+# =========================
+/api/exports/
