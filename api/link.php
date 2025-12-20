@@ -1,13 +1,9 @@
 <?php
-require './vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use Dotenv\Dotenv;
 
 function handleLink($client)
 {
-    $dotenv = Dotenv::createImmutable(__DIR__);
-    $dotenv->load();
     $method = $_SERVER['REQUEST_METHOD'];
 
     switch ($method) {
@@ -55,12 +51,13 @@ function getWeatherData($client, $lat, $lon, $timestamp, $lang, $apiKey) {
 }
 
 function saveExcelFile($spreadsheet) {
+    $exportDir = $_ENV['EXPORT_DIR'] ?? null;
     $filename = 'report_' . time() . '.xlsx';
-    $path = __DIR__ . '/exports/' . $filename;
+    $path = __DIR__ . $exportDir . $filename;
 
     // Make sure directory exists
-    if (!is_dir(__DIR__ . '/exports')) {
-        mkdir(__DIR__ . '/exports', 0777, true);
+    if (!is_dir(__DIR__ . $exportDir)) {
+        mkdir(__DIR__ . $exportDir, 0777, true);
     }
 
     $writer = new Xlsx($spreadsheet);

@@ -1,7 +1,9 @@
 <?php
 
+$exportDir = $_ENV['EXPORT_DIR'] ?? null;
+
 // Folder where files are stored (outside public_html if possible)
-$baseDir = __DIR__ . '/exports/';
+$baseDir = __DIR__ . $exportDir;
 
 // Get filename safely
 $filename = basename($_GET['file'] ?? '');
