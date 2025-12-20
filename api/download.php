@@ -11,8 +11,6 @@ $filePath = $baseDir . $filename;
 // Validate file
 if (!$filename || !file_exists($filePath)) {
     throw new ApiException("File not found", 404);
-    /*http_response_code(404);
-    exit('File not found');*/
 }
 
 // Optional: restrict allowed extensions
@@ -21,8 +19,6 @@ $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
 if (!in_array($ext, $allowed)) {
     throw new ApiException("Forbidden file type", 403);
-    /*http_response_code(403);
-    exit('Forbidden file type');*/
 }
 
 // Send download headers
