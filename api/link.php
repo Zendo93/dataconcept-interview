@@ -2,18 +2,22 @@
 require './vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Dotenv\Dotenv;
 
 function handleLink($client)
 {
+    $dotenv = Dotenv::createImmutable(__DIR__);
+    $dotenv->load();
     $method = $_SERVER['REQUEST_METHOD'];
 
     switch ($method) {
         case 'POST':
+            $apiKey = $_ENV['API_KEY'] ?? null;
             $city = htmlspecialchars($_POST['city'] ?? '', ENT_QUOTES, 'UTF-8');
             $date = $_POST['date'] ?? '';
             $timestamp = getTimestamp($date);
-            $geoLoc = getGeoLoc($client, $city, 'fa71460b38c7460e4e2223a3b75bc738');
-            $weatherData = getWeatherData($client, $geoLoc ->lat, $geoLoc ->lon, $timestamp, 'sk', 'fa71460b38c7460e4e2223a3b75bc738');
+            $geoLoc = getGeoLoc($client, $city, $apiKey);
+            $weatherData = getWeatherData($client, $geoLoc ->lat, $geoLoc ->lon, $timestamp, 'sk', $apiKey);
             $spreadsheet = createExcelFile($weatherData);
             $filename = saveExcelFile($spreadsheet);
             $link = createLink($filename);

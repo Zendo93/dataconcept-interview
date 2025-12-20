@@ -8,7 +8,6 @@
 # Environment files
 # =========================
 /api/.env
-/api/.env.*
 !/api/.env.example
 
 # =========================

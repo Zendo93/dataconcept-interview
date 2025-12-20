@@ -1,10 +1,15 @@
 <?php
-error_log('API ENTRY HIT');
+
 require './vendor/autoload.php';
 use GuzzleHttp\Client;
+use Dotenv\Dotenv;
 
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+$apiUrl = $_ENV['API_URL'] ?? null;
 $client = new Client([
-    'base_uri' => 'https://api.openweathermap.org/',
+    'base_uri' => $apiUrl,
     'timeout'  => 5.0,
 ]);
 
