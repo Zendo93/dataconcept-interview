@@ -39,6 +39,8 @@ git clone https://github.com/Zendo93/dataconcept-interview.git
 
 5. **Run composer install**
 
+6. **Create .env file inside api folder from .env.dev**
+
 ## How to run
 
 1. **Backend**
