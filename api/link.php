@@ -18,13 +18,13 @@ function handleLink($client)
             $filename = saveExcelFile($spreadsheet);
             $link = createLink($filename);
             echo json_encode((object)[
+                "success" => true,
                 "link" => $link
             ]);
             break;
 
         default:
-            http_response_code(405);
-            echo json_encode(["error" => "Method not allowed"]);
+            throw new ApiException("Method not allowed", 405);
     }
 }
 
@@ -77,7 +77,7 @@ function getTimestamp($date) {
         $safeDate = $dt->getTimestamp();
     } else {
         // invalid date
-        error_log("invalid date");
+        throw new ApiException("Invalid date", 400);       
     }
 
     return $safeDate;
