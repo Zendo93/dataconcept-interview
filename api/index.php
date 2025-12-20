@@ -17,8 +17,14 @@ try {
 
     header("Content-Type: application/json");
     header("Access-Control-Allow-Origin: *");
-    header("Access-Control-Allow-Methods: POST, GET");
+    header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
     header("Access-Control-Allow-Headers: Content-Type");
+
+    if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+        http_response_code(200);
+        exit();
+    }
+
 
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     $segments = explode('/', trim($path, '/'));
@@ -36,12 +42,22 @@ try {
     http_response_code($e->getHttpCode());
     echo json_encode([
         'success' => false,
-        'error' => $e->getMessage()
+        'message' => $e->getMessage()
     ]);
-} catch (Exception $e) {
-    http_response_code($e->getHttpCode());
+} catch (GuzzleHttp\Exception\ClientException $e) {
+    $statusCode = $e->getResponse() ? $e->getResponse()->getStatusCode() : 500;
+
+    http_response_code($statusCode);
     echo json_encode([
         'success' => false,
-        'error' => $e->getMessage()
+        'message' => $e->getResponse() 
+            ? $e->getResponse()->getBody()->getContents()
+            : $e->getMessage()
+    ]);
+} catch (Exception $e) {
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'message' => "Internal Server Error"
     ]);
 }

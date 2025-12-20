@@ -9,8 +9,9 @@ function handleLink($client)
     switch ($method) {
         case 'POST':
             $apiKey = $_ENV['API_KEY'] ?? null;
-            $city = htmlspecialchars($_POST['city'] ?? '', ENT_QUOTES, 'UTF-8');
-            $date = $_POST['date'] ?? '';
+            $input = json_decode(file_get_contents('php://input'), true);
+            $city = htmlspecialchars($input['city'] ?? '', ENT_QUOTES, 'UTF-8');
+            $date = $input['date'] ?? '';
             $timestamp = getTimestamp($date);
             $geoLoc = getGeoLoc($client, $city, $apiKey);
             $weatherData = getWeatherData($client, $geoLoc ->lat, $geoLoc ->lon, $timestamp, 'sk', $apiKey);
@@ -68,7 +69,6 @@ function saveExcelFile($spreadsheet) {
 
 function getTimestamp($date) {
     $date = trim($date);
-    $date = preg_replace('/[^\d]/', '.', $date);
     $dt = new DateTime($date);
     $safeDate = null;
 
@@ -100,7 +100,6 @@ function createExcelFile($weatherData) {
 }
 
 function getGeoLoc($client, $city, $apiKey) {
-    
     $response = $client->get('geo/1.0/direct', [
         'query' => [
             'q' => $city,
@@ -119,5 +118,5 @@ function getGeoLoc($client, $city, $apiKey) {
 
 function createLink($filename)
 {
-    return "download.php?file=$filename";
+    return "download?file=$filename";
 }
